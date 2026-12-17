@@ -1,0 +1,64 @@
+import sender_stand_request
+import data
+
+
+def get_user_body(first_name):
+    current_body = data.user_body.copy() # aqui trae una copia de data especificamente de la parte de user_body
+    current_body["firstName"] = first_name # aqui remplaza el dato de first name por el que quiera en la copia 
+    return current_body # me devuelve la copia ya modificada 
+
+
+def test_create_user_2_letter_in_first_name_get_success_response():
+    user_body = get_user_body("Aa") # aqui es donde se remplaza el nombre por ese Aa aqui es donde se modifica la prueba 
+    user_response = sender_stand_request.post_new_user(user_body) # aqui envia la copia al servidor y aqui tambien queda la respuesta del servidor osea es de evio una copia y respode el servidor  
+
+    assert user_response.status_code == 201 # afirmo que la respuesta es 201 es obligatorio que sea 201 osino no se sigue ejecutando la prueba
+    assert user_response.json()["authToken"] != "" # afirmo que no esta vacio 
+
+    
+    users_table_response = sender_stand_request.get_users_table() # pide la leer la tabla de usuarios solo para ller no modificar 
+
+    
+    str_user = user_body["firstName"] + "," + user_body["phone"] + "," \
+               + user_body["address"] + ",,," + user_response.json()["authToken"] # ,,, significa columnas vacias inicia con una variable trae la copia con todos los datos 
+ 
+
+    
+    assert users_table_response.text.count(str_user) == 1 
+    # entonces diriamos que esta linea es un buscardor iniciamos con users_table es la tabla que se creo y que guado el servidor, str_user este es el texto que queremos buscar count cuenta cuantas veces  aparece en la tabla ==1 verifica que sea solo una vez 
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2. esta es la segunda forma de hacer el codigo anterior cual es la diferencia entre al anterior y este con el anterio se tenia que definir en cada prueba que quiere decir que al monto de crear una prueba 
+para cada prueba se tenia que escribie un bloque de codigo en este caso se crea el bloque de codigo se define la funcion positive una sola ves luego se define una funcion para la prueba que seria test_ create_ 1 
+y ya cuando quieras hacer el de test_create_2 nada mas se llama la funcion de positive_assert del bloque que ya creo 
+
+import sender_stand_request
+import data
+
+
+def get_user_body(first_name):
+    current_body = data.user_body.copy()
+    current_body["firstName"] = first_name
+    return current_body
+
+
+# Función de prueba positiva
+def positive_assert(first_name):
+    user_body = get_user_body(first_name)
+    user_response = sender_stand_request.post_new_user(user_body)
+
+    assert user_response.status_code == 201
+    assert user_response.json()["authToken"] != ""
+
+    users_table_response = sender_stand_request.get_users_table()
+
+    str_user = user_body["firstName"] + "," + user_body["phone"] + "," \
+               + user_body["address"] + ",,," + user_response.json()["authToken"]
+
+    assert users_table_response.text.count(str_user) == 1
+
+
+# Prueba 1. Creación de un nuevo usuario o usuaria
+# El parámetro "firstName" contiene dos caracteres
+def test_create_user_2_letter_in_first_name_get_success_response():
+    positive_assert("Aa")
