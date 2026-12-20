@@ -28,9 +28,9 @@ def test_create_user_2_letter_in_first_name_get_success_response():
     # entonces diriamos que esta linea es un buscardor iniciamos con users_table es la tabla que se creo y que guado el servidor, str_user este es el texto que queremos buscar count cuenta cuantas veces  aparece en la tabla ==1 verifica que sea solo una vez 
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-2. esta es la segunda forma de hacer el codigo anterior cual es la diferencia entre al anterior y este con el anterio se tenia que definir en cada prueba que quiere decir que al monto de crear una prueba 
-para cada prueba se tenia que escribie un bloque de codigo en este caso se crea el bloque de codigo se define la funcion positive una sola ves luego se define una funcion para la prueba que seria test_ create_ 1 
-y ya cuando quieras hacer el de test_create_2 nada mas se llama la funcion de positive_assert del bloque que ya creo 
+2. esta es la segunda forma de hacer el código anterior cuál es la diferencia entre al anterior y este con el anterior se tenía que definir en cada prueba qué quiere decir que al momento de crear una prueba 
+para cada prueba se tenía que escribir un bloque de código en este caso se crea el bloque de código se define la función positive una sola vez luego se define una función para la prueba que sería test_ create_ 1 
+y ya cuando quieras hacer el de test_create_2 nada mas se llama la función de positive_assert del bloque que ya creo 
 
 import sender_stand_request
 import data
